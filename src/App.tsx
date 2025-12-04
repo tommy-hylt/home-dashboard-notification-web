@@ -1,10 +1,27 @@
-import { useState } from 'react';
-import { requestNotificationPermission } from './firebase';
+import { useState, useEffect } from 'react';
+import { requestNotificationPermission, onMessageListener, checkExistingSubscription } from './firebase';
 import './App.css';
 
 function App() {
   const [token, setToken] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const initialize = async () => {
+      onMessageListener();
+
+      // Check for existing subscription
+      const existingToken = await checkExistingSubscription();
+      if (existingToken) {
+        setToken(existingToken);
+        console.log('Existing FCM Token:', existingToken);
+      }
+
+      setLoading(false);
+    };
+
+    initialize();
+  }, []);
 
   const handleSubscribe = async () => {
     setLoading(true);
