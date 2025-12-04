@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { getMessaging, getToken, onMessage } from 'firebase/messaging';
+import { getMessaging, getToken, onMessage, type MessagePayload } from 'firebase/messaging';
 
 const firebaseConfig = {
   apiKey: "AIzaSyABvunLf0TZCrBkNtuipQT9zt3e81H9TuQ",
@@ -52,7 +52,7 @@ export const requestNotificationPermission = async (): Promise<string | null> =>
 };
 
 export const onMessageListener = () => {
-  onMessage(messaging, (payload) => {
+  onMessage(messaging, (payload: MessagePayload) => {
     console.log('Message received in foreground:', payload);
 
     const notificationTitle = payload.notification?.title || 'New Notification';
